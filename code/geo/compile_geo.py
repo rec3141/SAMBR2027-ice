@@ -103,15 +103,41 @@ D = PROJ / "2_data/literature/seaice_biota"
 GEO = D / "geo"
 REFS = json.load(open(D / "refs.json"))
 recs = {}
-for f in sorted(GEO.glob("agent_out/geo_*.json")):
-    for r in json.load(open(f)):
-        recs[r["citekey"]] = r
+for pat in ("agent_out/geo_*.json", "agent_out_refine/refine_*.json", "agent_out_refine2/refine_*.json"):  # later passes override
+    for f in sorted(GEO.glob(pat)):
+        for r in json.load(open(f)):
+            r["_refined"] = "refine" in f.name
+            recs[r["citekey"]] = r
 _ft = set(json.load(open(D / "no_fulltext.json"))) if (D / "no_fulltext.json").exists() else set()
 
 
 def primary_fec(fecs, cites):
     bio = [f for f in fecs if f != "06"]
     return max(bio, key=lambda f: cites.get(f, 0)) if bio else (fecs[0] if fecs else "06")
+
+
+def no_location_reason(ref, r, n_exact, n_sites):
+    """Why a paper has no (exact) sampling positions on the map."""
+    if n_sites and n_exact == n_sites: return ""
+    raw = (ref.get("raw") or "")
+    if r.get("fulltext_ok") is False: return "the text we hold is a different paper; correct full text needed"
+    if "fulltext_ok" not in r:
+        if ref.get("report") or re.search(r"accessed|Arctic Report Card|Implementation Plan", raw): return "report/web page, no sampling"
+        if re.search(r"thesis|dissertation", raw, re.I): return "thesis: full text not obtained"
+        if re.search(r"\bIn: |Press\b|Academic Press|Forlag|Fagbokforlaget|ISBN|Nauka|Gordon and Breach|eds?\.", raw): return "book or book chapter: full text not obtained"
+        if not ref.get("doi"): return "no DOI and no full text obtained"
+        return "full text not obtained (paywalled or not found)"
+    if r.get("no_exact_reason"): return r["no_exact_reason"]
+    st = r.get("study_type")
+    if not n_sites:
+        if st == "review": return "review/synthesis: no own sampling sites"
+        if st == "lab": return "lab/culture study: " + (r.get("notes") or "collection site not stated")[:160]
+        return (r.get("notes") or "no sampling locations given")[:200]
+    if st in ("model", "remote_sensing"): return "model/remote-sensing domain, no stations"
+    if st == "review": return "review: compiled domain only"
+    if r.get("_refined") and "no_exact_reason" in r:
+        return ""  # refined, no reason given: all sampling stations exact; remaining approx entries are drift tracks / boxes around exact data
+    return "positions approximate/estimated (first pass)"
 
 
 def authors_of(ref):
@@ -274,8 +300,10 @@ for ref in REFS:
     paper_rows.append({
         "citekey": k, "fec": fec, "fecs": ";".join(fecs), "fec_name": FECS.get(fec, ""), "title": d.get("title", ""),
         "habitat": r.get("habitat", ""), "status_trend": r.get("status_trend", ""),
+        "no_location_reason": no_location_reason(ref, r, sum(1 for x in sites_in if x.get("flag") == "exact"), len(sites_in)),
+        "refined": r.get("_refined", False), "refine_note": r.get("refine_note", ""),
         "fulltext": "no" if (k in _ft or (k not in recs)) else ("unreadable" if r.get("fulltext_ok") is False else "yes"),
-        "not_in_list": bool(ref.get("not_in_list")), "reference": ref.get("raw") or "",
+        "not_in_list": bool(ref.get("not_in_list")), "match_note": ref.get("match_note") or "", "reference": ref.get("raw") or "",
         "study_type": r.get("study_type", ""), "region_text": r.get("region_text", ""),
         "n_sites": len(sites_in), "best_precision": bestp, "best_coord_flag": best,
         "coords_in_supplement": bool(r.get("coords_in_supplement")), "supplement_note": r.get("supplement_note", ""),

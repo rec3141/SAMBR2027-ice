@@ -381,7 +381,7 @@ Promise.all([
       if(p._ann){const a=ann[p._ann];return `<td colspan="11"><span class="tag">${a.set==="new"?"Note written for this site":"Note from the Arctic Ecology ch. 11 review"}</span>${a.habitat?`<span class="tag">${esc(a.habitat)}</span>`:""}<div>${esc(a.annotation)}</div>${a.wheelie?`<div class="wh"><b>Status/trend:</b> ${esc(a.wheelie)}</div>`:""}${a.data?`<div class="wh"><b>Data:</b> ${esc(a.data)}</div>`:""}<div class="wh m">${esc([a.lme.join("; "),a.evidence.join(", "),a.time_span].filter(Boolean).join(" · "))}</div></td>`}
       const links=[p.doi?`<a href="${esc(doiUrl(p.doi))}" target="_blank" rel="noopener">DOI</a>`:"",
         p.fulltext==="no"?`<span class="m" title="We have not read the full text; no locations or note">no full text</span>`:"",
-        p.not_in_list?`<span class="m" title="Cited in the text but missing from the report's reference list">not in ref. list</span>`:""].filter(Boolean).join(" · ")
+        p.not_in_list?`<span class="m" title="${esc(p.match_note||"Cited in the text but missing from the report's reference list")}">not in ref. list${p.match_note?" (likely match)":""}</span>`:""].filter(Boolean).join(" · ")
         +(ann[p.citekey]?` <button class="note" data-k="${esc(p.citekey)}" aria-expanded="${state.open.has(p.citekey)}" title="Show the annotation (written from the full paper)">Note</button>`:"");
       const au=(p.authors||"").split(/;\s*| and /).map(x=>x.trim()).filter(Boolean);
       const auShort=au.length>3?au.slice(0,3).join("; ")+" et al.":au.join("; ");
@@ -389,7 +389,7 @@ Promise.all([
       const auCell=esc(auShort)+(hl.length&&!hl.every(h=>au.slice(0,3).includes(h))?` <span class="m">… ${esc(hl.filter(h=>!au.slice(0,3).includes(h)).slice(0,2).join("; "))}</span>`:"");
       const globe=p.n_sites>0?`<button class="globe" data-k="${esc(p.citekey)}" title="Show on map" aria-label="Show ${esc(p.citekey)} on map">${GLOBE}</button>`:"";
       const flag=`<button class="globe flag" data-k="${esc(p.citekey)}" title="Report incorrect data" aria-label="Report incorrect data for ${esc(p.citekey)}">${FLAG}</button>`;
-      return `<td class="g">${globe}${flag}</td><td>${esc(p.citekey)}</td><td class="au" title="${esc(au.join("; "))}">${auCell}</td><td>${esc(p.year)}</td><td>${esc((p.fecs||p.fec).split(";").map(f=>FEC_SHORT[f]||f).join(", "))}</td><td>${esc(p.title)}${p.journal?` <span class="m">${esc(p.journal)}</span>`:""}</td><td>${esc(p.region_text)}</td><td>${esc(p._lmes.map(l=>l.split(". ")[0]).join(", "))}</td><td>${esc(p.best_precision)}${(p.coords_in_supplement===true||p.coords_in_supplement==="True")?" · suppl.":""}</td><td>${esc(p.obs_duration)}</td><td style="white-space:nowrap">${links}</td>`});
+      return `<td class="g">${globe}${flag}</td><td>${esc(p.citekey)}</td><td class="au" title="${esc(au.join("; "))}">${auCell}</td><td>${esc(p.year)}</td><td>${esc((p.fecs||p.fec).split(";").map(f=>FEC_SHORT[f]||f).join(", "))}</td><td>${esc(p.title)}${p.journal?` <span class="m">${esc(p.journal)}</span>`:""}</td><td>${esc(p.region_text)}${p.no_location_reason?`<div class="m" title="Why there are no exact positions">${p.n_sites>0?"not exact: ":"no location: "}${esc(p.no_location_reason)}</div>`:""}</td><td>${esc(p._lmes.map(l=>l.split(". ")[0]).join(", "))}</td><td>${esc(p.best_precision)}${(p.coords_in_supplement===true||p.coords_in_supplement==="True")?" · suppl.":""}</td><td>${esc(p.obs_duration)}</td><td style="white-space:nowrap">${links}</td>`});
   }
   // export the currently listed papers (same filter + sort as the table)
   let lastSel=[];
@@ -399,7 +399,7 @@ Promise.all([
       ["fecs",p=>(p.fecs||p.fec).split(";").map(f=>FEC_SHORT[f]||f).join("; ")],["region",p=>p.region_text],["lmes",p=>p._lmes.join("; ")],["precision",p=>p.best_precision],
       ["obs_span",p=>p.obs_duration],["obs_years",p=>p.obs_years],["n_sites",p=>p.n_sites],
       ["coords_in_supplement",p=>(p.coords_in_supplement===true||p.coords_in_supplement==="True")?"yes":""],
-      ["doi_url",p=>doiUrl(p.doi)],["annotation",p=>ann[p.citekey]?.annotation||""],["status_trend",p=>ann[p.citekey]?.wheelie||""],["habitat",p=>p.habitat],["fulltext",p=>p.fulltext],["reference",p=>p.reference]];
+      ["doi_url",p=>doiUrl(p.doi)],["annotation",p=>ann[p.citekey]?.annotation||""],["status_trend",p=>ann[p.citekey]?.wheelie||""],["habitat",p=>p.habitat],["no_location_reason",p=>p.no_location_reason],["fulltext",p=>p.fulltext],["reference",p=>p.reference]];
     const q=v=>{v=v==null?"":String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
     const csv=[cols.map(c=>c[0]).join(",")].concat(lastSel.map(p=>cols.map(c=>q(c[1](p))).join(","))).join("\r\n");
     const tag=[state.fec!=="all"?FEC_SHORT[state.fec]:"",state.dur!=="all"?state.dur:"",state.lme&&!state.q?state.lme.split(". ")[0]:"",state.q?"search":""].filter(Boolean).join("_").replace(/[^A-Za-z0-9_+-]+/g,"-");

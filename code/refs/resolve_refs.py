@@ -24,11 +24,15 @@ EXTRA = [
  ("van Leeuwe", 2018, "03", "10.1525/elementa.267"), ("van Leeuwe", 2022, "03", "10.1525/elementa.2021.00029"),
  ("Juul-Pedersen", 2008, "03", "10.3354/meps07165"), ("Renaud", 2007, "03", "10.1016/j.jmarsys.2006.07.006"),
  ("Ricker", 2018, "03", "10.5194/tc-12-3017-2018"), ("Søgaard", 2021, "03", "10.1038/s41598-021-82413-y"),
- ("Hegseth", 2022, "03", "10.3390/jmse10020164"), ("Melnikov", 1997, "03", None),
+ ("Melnikov", 1997, "03", None),
  ("Siebert", 2009, "04", "10.1007/s00227-008-1106-9"), ("Pitusi", 2026, "04", "10.64898/2026.10.16.759596"),
  ("Tchesunov", 1986, "04", None),
  ("Flores", 2023, "05", "10.1038/s41558-023-01779-1"),  # cited as 'Veyssière et al. 2023'
+ ("Kohlbach", 2023, "04", "10.1016/j.pocean.2023.103018"),  # likely match (only Kohlbach-first 2023 paper on Barents ice-associated carbon)
 ]
+MATCH_NOTE = {("Kohlbach", 2023): "likely match: the report's 'Kohlbach et al. 2023' is not in its reference list; this is the only Kohlbach-first 2023 paper on ice-associated carbon"}
+UNRESOLVED = ["Flores et al. 2020 (macrofauna/meiofauna sections; no Flores-first 2020 sea-ice paper found — possibly Flores et al. 2019)",
+              "'Wangh et al. 2018' (macrofauna section; typo in the report, paper not identified)"]
 EXTRA_TITLES = {"Melnikov": "The Arctic sea ice ecosystem (book; Gordon and Breach)",
                 "Tchesunov": "Free-living nematodes of the sea ice (in Russian)"}
 
@@ -52,7 +56,8 @@ for nm, y, s, fec, n in unm:
 for nm, y, fec, doi in EXTRA:
     if doi is None and nm == "Hassett": continue
     refs.append({"raw": None, "first": nm, "second": None, "etal": True, "year": y, "suffix": "", "title": EXTRA_TITLES.get(nm, ""),
-                 "doi_printed": doi, "fec_cites": {fec: 1}, "fecs": [fec], "cited": True, "not_in_list": True})
+                 "doi_printed": doi, "fec_cites": {fec: 1}, "fecs": [fec], "cited": True, "not_in_list": True,
+                 "match_note": MATCH_NOTE.get((nm, y))})
 
 seed = json.load(open(SEED))
 seed_by_raw = {nt(s["raw_entry"])[:60]: s for s in seed}
@@ -90,10 +95,15 @@ for r in refs:
     seen[base] += 1
     r["citekey"] = base if seen[base] == 1 else base + "abcdefgh"[seen[base] - 1]
 cache_f.write_text(json.dumps(cache, ensure_ascii=False))
-DOI_FIX = {"Poltermann2001": "10.1007/s003000000177"}  # seed had matched it to the 1998 paper's DOI
+DOI_FIX = {"Poltermann2001": "10.1007/s003000000177",
+           # seed/Crossref had picked preprint or conference-abstract DOIs; these are the published papers cited
+           "Babb2023": "10.1029/2023jc020157", "Bocquet2024": "10.1029/2023jc020848",
+           "Hartmann2025": "10.1021/acs.est.4c08014", "Jackson2024": "10.1038/s41598-024-77821-9",
+           "Tedesco2019": "10.1126/sciadv.aav4830"}  # seed had matched it to the 1998 paper's DOI
 for r in refs:
     r.pop("doi_printed", None)
     if r["citekey"] in DOI_FIX: r["doi"], r["doi_source"] = DOI_FIX[r["citekey"]], "manual"
+(D / "unresolved_citations.json").write_text(json.dumps(UNRESOLVED, indent=1))
 (D / "refs.json").write_text(json.dumps(refs, ensure_ascii=False, indent=1))
 print(len(refs), "refs;", sum(bool(r["doi"]) for r in refs), "with DOI", collections.Counter((r["doi_source"] or "none").split()[0] for r in refs))
 print("no DOI:", [r["citekey"] for r in refs if not r["doi"]])
