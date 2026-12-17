@@ -33,6 +33,8 @@ def draw(papers, title, out):
     lme = LME0.copy()
     lme["n"] = lme["lme"].map(n).fillna(0).astype(int)
     lme = lme.to_crs(CRS)
+    # LME polygons are stored split at the antimeridian; merge the pieces so no seam line is drawn
+    lme["geometry"] = lme.geometry.make_valid().buffer(2000).buffer(-2000)
     lme["color"] = lme["n"].map(col)
     _plot(lme, n, n_located, domain_only, len(papers), title, out)
 
