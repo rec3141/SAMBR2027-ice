@@ -61,7 +61,7 @@ def _plot(lme, n, n_located, domain_only, n_papers, title, out):
     ax.set_axis_off()
     handles = [Patch(facecolor=ZERO, edgecolor="#cccccc", label="0")] + \
           [Patch(facecolor=c, label=f"{lo}–{hi}" if hi < 10**6 else f"{lo}+") for lo, hi, c in BINS]
-    ax.legend(handles=handles, title="Papers", loc="lower left", frameon=False, fontsize=8, title_fontsize=8.5)
+    ax.legend(handles=handles, title="Papers", loc="upper right", bbox_to_anchor=(0.97, 0.93), frameon=False, fontsize=8, title_fontsize=8.5)
     ax.set_title(title, fontsize=12, loc="left", pad=10)
     fig.text(0.02, 0.025,
          f"Number of cited papers with at least one sampling site in each LME (CAFF ABDS LMEs); a paper sampling several LMEs counts in each.\n"
