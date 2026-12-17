@@ -1,6 +1,6 @@
 # Papers without exact sampling positions
 
-270 references; 147 have every sampling site at exact coordinates. The rest, grouped, with the reason recorded for each.
+270 references; 149 have every sampling site at exact coordinates. The rest, grouped, with the reason recorded for each.
 
 ## Field study: positions not printed exactly (31)
 
@@ -48,12 +48,12 @@
 | Showalter2018 | 10.1111/1758-2229.12610 | isolation site printed only in Huston et al. 2004 (strain provenance), not in this paper |
 | Werner1997 | 10.3354/meps160093 | positions only in Werner 1997 thesis (not retrievable); cruise-report ice stations used as approx, paper's exact subset not identifiable |
 
-## No full text (37)
+## No full text (35)
 
 | Paper | DOI | Reason |
 |---|---|---|
 | Arndt2009 |  | book or book chapter: full text not obtained |
-| Babin2025 | 10.1146/annurev-marine-032123-025316 | full text not obtained (paywalled or not found) |
+| Babin2025 | 10.1146/annurev-marine-032123-025316 | review/synthesis: no own sampling sites |
 | Bluhm2025 |  | book or book chapter: full text not obtained |
 | CAOFA2024 |  | report/web page, no sampling |
 | Carey1985 |  | book or book chapter: full text not obtained |
@@ -67,11 +67,9 @@
 | HeideAndreasen2019 |  | thesis: full text not obtained |
 | Hop2024 |  | book or book chapter: full text not obtained |
 | Huntscha2026 |  | thesis: full text not obtained |
-| Johnson1961 | 10.2307/3756467 | full text not obtained (paywalled or not found) |
+| Johnson1961 |  | no DOI and no full text obtained |
 | Jorgensen2025 | 10.17895/ices.pub.30540437 | book or book chapter: full text not obtained |
-| Junge2004 | 10.1128/aem.70.1.550-557.2004 | full text not obtained (paywalled or not found) |
 | Kohlmeyer1979 |  | book or book chapter: full text not obtained |
-| Mcminn2004 | 10.1017/s0025315404010112 | full text not obtained (paywalled or not found) |
 | Meier2025 |  | report/web page, no sampling |
 | Melnikov1980 |  | book or book chapter: full text not obtained |
 | Melnikov1997 |  | no DOI and no full text obtained |
@@ -88,7 +86,7 @@
 | Torstensson2023 | 10.3354/meps14213 | full text not obtained (paywalled or not found) |
 | VanFraneker2009 |  | thesis: full text not obtained |
 | Widera2026 |  | thesis: full text not obtained |
-| Wietz2025 | 10.64898/2025.12.01.691664 | full text not obtained (paywalled or not found) |
+| Wietz2025 | 10.64898/2025.12.01.691664 | positions only in supplementary tables S1-S3 (not in preprint PDF); main text gives 79N 11E |
 
 ## Model / remote-sensing domain (no stations) (25)
 

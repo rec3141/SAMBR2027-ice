@@ -99,7 +99,9 @@ DOI_FIX = {"Poltermann2001": "10.1007/s003000000177",
            # seed/Crossref had picked preprint or conference-abstract DOIs; these are the published papers cited
            "Babb2023": "10.1029/2023jc020157", "Bocquet2024": "10.1029/2023jc020848",
            "Hartmann2025": "10.1021/acs.est.4c08014", "Jackson2024": "10.1038/s41598-024-77821-9",
-           "Tedesco2019": "10.1126/sciadv.aav4830"}  # seed had matched it to the 1998 paper's DOI
+           "Tedesco2019": "10.1126/sciadv.aav4830",
+           "Mcminn2004": "10.1017/s0025315404010112h",  # printed DOI lacks the trailing h that Cambridge registered
+           "Johnson1961": None}  # a book (Cramer); seed DOI was a 1962 Mycologia book review  # seed had matched it to the 1998 paper's DOI
 for r in refs:
     r.pop("doi_printed", None)
     if r["citekey"] in DOI_FIX: r["doi"], r["doi_source"] = DOI_FIX[r["citekey"]], "manual"
