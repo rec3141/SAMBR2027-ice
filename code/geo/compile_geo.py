@@ -103,7 +103,7 @@ D = PROJ / "2_data/literature/seaice_biota"
 GEO = D / "geo"
 REFS = json.load(open(D / "refs.json"))
 recs = {}
-for pat in ("agent_out/geo_*.json", "agent_out_refine/refine_*.json", "agent_out_refine2/refine_*.json"):  # later passes override
+for pat in ("agent_out/geo_*.json", "agent_out_refine/refine_*.json", "agent_out_refine2/refine_*.json", "agent_out_refine3/refine_*.json", "agent_out_refine4/refine_*.json"):  # later passes override
     for f in sorted(GEO.glob(pat)):
         for r in json.load(open(f)):
             r["_refined"] = "refine" in f.name

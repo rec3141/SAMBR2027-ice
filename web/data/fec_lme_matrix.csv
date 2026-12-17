@@ -1,31 +1,31 @@
 papers,fec,1. Faroe Islands,2. Iceland Shelf,3. Greenland Sea - East Greenland,4. Norwegian Sea,5. Barents Sea,6. Kara Sea,7. Laptev Sea,8. East Siberian Sea,9. East Bering Sea,10. Aleutian Islands,11. West Bering Sea,12. Northern Bering-Chukchi Sea,13. Central Arctic Ocean,14. Beaufort Sea,15. Canadian High Arctic-North Greenland,16. Baffin Bay,17. Hudson Bay,18. Labrador-Newfoundland,Pan-Arctic / multi-LME
-all,Sea ice microbes,0,0,9,0,12,0,0,0,0,0,0,7,14,8,4,2,1,0,8
-all,Sea ice fungi,0,0,4,1,8,0,2,1,2,0,0,0,4,8,0,1,0,0,2
-all,Sea ice algae and other protists,0,0,9,0,35,1,0,0,3,0,0,5,15,12,6,11,1,2,8
-all,Sea ice meiofauna,0,0,4,0,21,3,1,2,1,0,0,1,7,8,0,1,1,0,4
-all,Sea ice macrofauna,0,1,8,1,30,1,3,0,1,0,0,4,15,7,2,4,2,0,15
-all,"Cross-cutting (ice physics, syntheses, uses)",0,0,1,0,4,1,0,0,0,0,0,1,4,1,0,0,0,0,9
-field,Sea ice microbes,0,0,6,0,11,0,0,0,0,0,0,4,11,7,4,1,1,0,2
-field,Sea ice fungi,0,0,3,1,6,0,2,1,2,0,0,0,4,7,0,1,0,0,1
-field,Sea ice algae and other protists,0,0,4,0,25,1,0,0,1,0,0,3,9,8,3,7,0,1,3
-field,Sea ice meiofauna,0,0,3,0,20,2,0,1,0,0,0,0,6,6,0,0,0,0,2
-field,Sea ice macrofauna,0,1,3,0,23,1,0,0,1,0,0,2,8,2,0,1,0,0,4
-field,"Cross-cutting (ice physics, syntheses, uses)",0,0,0,0,1,0,0,0,0,0,0,0,1,1,0,0,0,0,0
-field_3plus,Sea ice microbes,0,0,2,0,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0
-field_3plus,Sea ice fungi,0,0,1,0,1,0,0,0,1,0,0,0,1,3,0,0,0,0,0
+all,Sea ice microbes,0,0,13,1,15,1,1,1,0,0,0,10,17,11,5,5,1,0,8
+all,Sea ice fungi,0,0,4,1,13,0,2,1,2,0,0,0,5,8,0,1,0,0,2
+all,Sea ice algae and other protists,0,0,14,0,44,1,0,0,3,0,0,5,20,15,8,12,2,2,13
+all,Sea ice meiofauna,0,0,5,0,24,4,1,2,1,0,0,1,8,8,0,1,1,0,5
+all,Sea ice macrofauna,0,2,14,2,37,1,5,0,1,0,0,7,20,9,4,5,2,0,15
+all,"Cross-cutting (ice physics, syntheses, uses)",0,0,3,0,6,1,0,0,0,0,0,2,5,2,0,1,0,0,17
+field,Sea ice microbes,0,0,9,0,13,0,0,0,0,0,0,5,13,9,5,3,1,0,2
+field,Sea ice fungi,0,0,3,1,10,0,2,1,2,0,0,0,5,7,0,1,0,0,1
+field,Sea ice algae and other protists,0,0,6,0,28,1,0,0,1,0,0,3,11,10,3,7,0,1,3
+field,Sea ice meiofauna,0,0,3,0,21,3,0,1,0,0,0,0,7,6,0,0,0,0,2
+field,Sea ice macrofauna,0,2,7,1,27,1,2,0,1,0,0,5,12,3,1,2,0,0,3
+field,"Cross-cutting (ice physics, syntheses, uses)",0,0,0,0,1,0,0,0,0,0,0,0,1,1,0,1,0,0,0
+field_3plus,Sea ice microbes,0,0,3,0,2,0,0,0,0,0,0,1,1,1,2,1,0,0,0
+field_3plus,Sea ice fungi,0,0,1,0,2,0,0,0,1,0,0,0,1,3,0,0,0,0,0
 field_3plus,Sea ice algae and other protists,0,0,1,0,4,0,0,0,0,0,0,1,0,2,0,1,0,0,0
 field_3plus,Sea ice meiofauna,0,0,0,0,4,1,0,1,0,0,0,0,1,3,0,0,0,0,0
-field_3plus,Sea ice macrofauna,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+field_3plus,Sea ice macrofauna,0,1,2,1,4,0,1,0,0,0,0,3,2,1,1,1,0,0,0
 field_3plus,"Cross-cutting (ice physics, syntheses, uses)",0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0
 field_2yr,Sea ice microbes,0,0,1,0,1,0,0,0,0,0,0,3,1,3,2,0,0,0,0
 field_2yr,Sea ice fungi,0,0,1,0,1,0,0,0,1,0,0,0,0,1,0,1,0,0,0
-field_2yr,Sea ice algae and other protists,0,0,0,0,1,0,0,0,1,0,0,1,0,0,0,1,0,0,0
+field_2yr,Sea ice algae and other protists,0,0,0,0,2,0,0,0,1,0,0,1,1,0,0,1,0,0,0
 field_2yr,Sea ice meiofauna,0,0,2,0,6,0,0,0,0,0,0,0,2,0,0,0,0,0,1
-field_2yr,Sea ice macrofauna,0,1,2,0,3,0,0,0,1,0,0,1,0,0,0,0,0,0,0
+field_2yr,Sea ice macrofauna,0,1,3,0,5,0,1,0,1,0,0,1,2,0,0,0,0,0,0
 field_2yr,"Cross-cutting (ice physics, syntheses, uses)",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-field_1yr,Sea ice microbes,0,0,3,0,8,0,0,0,0,0,0,1,10,4,1,1,1,0,2
-field_1yr,Sea ice fungi,0,0,1,1,4,0,2,1,0,0,0,0,3,3,0,0,0,0,1
-field_1yr,Sea ice algae and other protists,0,0,3,0,20,1,0,0,0,0,0,1,9,6,3,5,0,1,3
-field_1yr,Sea ice meiofauna,0,0,1,0,10,1,0,0,0,0,0,0,3,3,0,0,0,0,1
-field_1yr,Sea ice macrofauna,0,0,1,0,18,1,0,0,0,0,0,1,8,2,0,1,0,0,4
-field_1yr,"Cross-cutting (ice physics, syntheses, uses)",0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0
+field_1yr,Sea ice microbes,0,0,5,0,10,0,0,0,0,0,0,1,11,5,1,2,1,0,2
+field_1yr,Sea ice fungi,0,0,1,1,7,0,2,1,0,0,0,0,4,3,0,0,0,0,1
+field_1yr,Sea ice algae and other protists,0,0,5,0,22,1,0,0,0,0,0,1,10,8,3,5,0,1,3
+field_1yr,Sea ice meiofauna,0,0,1,0,11,2,0,0,0,0,0,0,4,3,0,0,0,0,1
+field_1yr,Sea ice macrofauna,0,0,2,0,18,1,0,0,0,0,0,1,8,2,0,1,0,0,3
+field_1yr,"Cross-cutting (ice physics, syntheses, uses)",0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0
