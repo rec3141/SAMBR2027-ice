@@ -1,8 +1,8 @@
 # Papers without exact sampling positions
 
-270 references; 149 have every sampling site at exact coordinates. The rest, grouped, with the reason recorded for each.
+270 references; 150 have every sampling site at exact coordinates. The rest, grouped, with the reason recorded for each.
 
-## Field study: positions not printed exactly (31)
+## Field study: positions not printed exactly (27)
 
 | Paper | DOI | Reason |
 |---|---|---|
@@ -11,7 +11,6 @@
 | Dalman2019 | 10.1525/elementa.361 | no station table or coordinates in paper or dataset; sites 2, 5, 6 from companion papers (Else 2022, Campbell 2016), sites 1, 3, 4 read off Fig. 1 map |
 | FalkPetersen2009 | 10.1016/j.dsr2.2008.11.020 | only range limits of catch areas printed; prey sites by place name |
 | FernandezMendez2018 | 10.3389/fmars.2018.00075 | paper prints no positions; sites located from N-ICE2015 ship GPS on sampling dates (companion dataset), approx |
-| Fripiat2021 | 10.1038/s41561-021-00836-8 | global compilation, no sea-ice stations |
 | Georgieva2024 | 10.31857/s0026365624030121 | AMK69 station positions only on a schematic map (no table); companion papers/datasets did not expose coordinates |
 | Gradinger1999 | 10.1007/s002270050516 | paper gives only day-numbered map; positions matched by date to PANGAEA cruise event lists (not printed by paper), approx |
 | Gradinger1999b | 10.1016/s0967-0645(99)00030-2 | positions only on the paper's Fig. 1 maps (no station table, no supplement) |
@@ -23,10 +22,8 @@
 | Leu2015 | 10.1016/j.pocean.2015.07.012 | compilation; paper gives only site names (Table 1) and integer latitudes (Table 2), no coordinates; positions are in the cited source papers |
 | Leu2020 | 10.3390/jmse8090676 | positions not in this paper; taken from companion FAABulous paper (Pitusi et al. 2023 Table 1) using the same named 2017 stations |
 | Lewis2025 | 10.1139/as-2025-0034 | positions only on Fig. 1 map (graticule readings); supplement (xlsx/docx via proxy) has no coordinates; data on request |
-| Liu2020 | 10.1007/s10482-020-01405-6 | genomic analysis of public genomes, no sampling sites |
 | Mundy2025 | 10.1016/j.isci.2025.113148 | 2012 site only on Fig. 1 map (not in dataset metadata); coordinates borrowed from Brown et al. 2014 |
 | Poltermann2001 | 10.1007/s003000000177 | only area lat/lon ranges printed (Table 1), no per-station positions |
-| Polyakov2023 | 10.1126/science.adh5158 | reanalysis/observational domain with section lines; no sampling stations (domain bbox approximate) |
 | Quandt2023 | 10.1016/j.funeco.2023.101248 | ice-core station not identified in paper or supplement (only 'Arctic Ocean, July 2017'); seawater position from cruise event list by station number; Tromso from place name |
 | Rapp2025 | 10.1002/9781394213764.ch11 | sea-ice sites exact from BioSamples; non-ice part of 2449-sample compilation given only as bbox (sample-level positions in supp/Rapp2025/biosamples.tsv) |
 | Showalter2021 | 10.3354/ame01974 | positions only in companion paper Torstensson et al. 2021 Table 1 (no station data in this paper or a dataset) |
@@ -34,15 +31,15 @@
 | Syvertsen1991 | 10.3402/polar.v10i1.6746 | general observations pooled from Pro Mare cruises 1984-88 without station list; only 5 positions printed |
 | Tamelander2009 | 10.1007/s10750-009-9780-2 | paper prints no positions; 9/12 from companion paper/PANGAEA CABANERA station events, VII, XIII, XIV only on Fig. 1 map; CABANERA DSR II station tables behind ScienceDirect (proxy blocked) |
 | VanLeeuwe2018 | 10.1525/elementa.267 | synthesis of published cores: Table 1 gives region names only, no core coordinates, no deposited data compilation found |
-| VanLeeuwe2022 | 10.1525/elementa.2021.00029 | transect stations A-D only on Fig. 1 map; data publication lists names only; Table S1 bot-blocked |
 | Wang2016 | 10.1890/14-2421 | place names only (hunting communities); positions are village gazetteer coordinates, hunting areas not given |
 | Woodgate2012 | 10.1029/2012gl054092 | paper prints no mooring coordinates; positions from the UW program's 2007-08 mooring report (sites shift <~2 km between years) |
 
-## Lab / culture study (isolation site) (5)
+## Lab / culture study (isolation site) (6)
 
 | Paper | DOI | Reason |
 |---|---|---|
 | Liao2025 | 10.1016/j.ijbiomac.2025.148773 | isolation site not stated in paper; position from NCBI BioSample of the strain (two records disagree) |
+| Liu2020 | 10.1007/s10482-020-01405-6 | genomic analysis of public genomes, no sampling sites |
 | Mudge2021 | 10.1111/1462-2920.15485 | isolation coordinates only in the cited Huston et al. 2000 (Table 2), not in this paper |
 | Qin2014 | 10.1111/1462-2920.12318 | sea-ice type strains: original descriptions give only a latitude range (170T) or place names (ACAM 611T, 615T); only the sediment strain BSs20135T has a printed position |
 | Showalter2018 | 10.1111/1758-2229.12610 | isolation site printed only in Huston et al. 2004 (strain provenance), not in this paper |
@@ -88,7 +85,7 @@
 | Widera2026 |  | thesis: full text not obtained |
 | Wietz2025 | 10.64898/2025.12.01.691664 | positions only in supplementary tables S1-S3 (not in preprint PDF); main text gives 79N 11E |
 
-## Model / remote-sensing domain (no stations) (25)
+## Model / remote-sensing domain (no stations) (26)
 
 | Paper | DOI | Reason |
 |---|---|---|
@@ -111,6 +108,7 @@
 | Meier2022b | 10.3390/rs14030619 | model/remote-sensing domain, no stations |
 | Parkinson2022 | 10.3389/frsen.2022.1021781 | model/remote-sensing domain, no stations |
 | Polyakov2012 | 10.1175/bams-d-11-00070.1 | model/remote-sensing domain, no stations |
+| Polyakov2023 | 10.1126/science.adh5158 | reanalysis/observational domain with section lines; no sampling stations (domain bbox approximate) |
 | Ricker2018 | 10.5194/tc-12-3017-2018 | remote-sensing/model: Arctic-wide thickness-drift domain is a bbox (gate itself printed exactly) |
 | Spreen2011 | 10.1029/2011gl048970 | model/remote-sensing domain, no stations |
 | Tedesco2019 | 10.1126/sciadv.aav4830 | model/remote-sensing domain, no stations |
@@ -118,7 +116,7 @@
 | Webster2026 | 10.1029/2025gl120478 | model/remote-sensing domain, no stations |
 | Yu2025 | 10.1038/s43247-025-02882-1 | model/remote-sensing domain, no stations |
 
-## Review / synthesis (no own stations) (25)
+## Review / synthesis (no own stations) (26)
 
 | Paper | DOI | Reason |
 |---|---|---|
@@ -128,6 +126,7 @@
 | Babin2026 | 10.48550/arxiv.2601.05838 | review/planned expedition, no stations |
 | Bluhm2017 | 10.1002/9781118778371.ch16 | review/synthesis: no own sampling sites |
 | Bourquin2022 | 10.1038/s41467-022-30816-4 | review/synthesis: no own sampling sites |
+| Fripiat2021 | 10.1038/s41561-021-00836-8 | global compilation, no sea-ice stations |
 | Geoffroy2023 | 10.1525/elementa.2022.00097 | review with no own sampling stations; compiled literature only |
 | Geoffroy2026 | 10.1525/elementa.2025.00027 | review/synthesis: no own sampling sites |
 | Gerland2023 | 10.1525/elementa.2022.00088 | review with no own sampling stations; regional domain only |
