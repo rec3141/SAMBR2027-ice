@@ -1,9 +1,10 @@
 """PNG choropleth: number of cited papers with sampling sites in each Arctic LME (CAFF ABDS LMEs).
 Usage: uv run --with geopandas --with matplotlib python code/geo/plot_lme_map.py <ne_50m_land.shp>"""
 import csv, sys, collections, pathlib
+import numpy as np
 import geopandas as gpd, matplotlib.pyplot as plt, matplotlib.patheffects as pe
 from matplotlib.patches import Patch
-from shapely.geometry import box
+from shapely.geometry import box, Point
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CRS = "EPSG:3413"  # NSIDC polar stereographic north
@@ -64,18 +65,40 @@ def _plot(lme, n, n_located, domain_only, n_papers, title, out, pts=None):
     if pts is not None:
         ax.scatter(pts.x, pts.y, s=2.2, color="#1a1a1a", alpha=0.28, linewidths=0, zorder=3)
     halo = [pe.withStroke(linewidth=2.6, foreground="white")]
-    anchors = gpd.GeoSeries(gpd.points_from_xy(*zip(*[v for v in LABEL_AT.values() if v])), crs="EPSG:4326").to_crs(CRS)
-    AT = dict(zip([k for k, v in LABEL_AT.items() if v], anchors))
-    for _, r in lme.iterrows():
-        if r["lme"] in LABEL_AT and LABEL_AT[r["lme"]] is None: continue
-        pt = AT.get(r["lme"]) or r.geometry.representative_point()
-        name = r["label"].split(". ", 1)[-1].replace(" - ", " –\n").replace("Canadian High Arctic-North Greenland", "Canadian High Arctic–\nN. Greenland")
-        ax.annotate(f"{name}\n{r['n']}", (pt.x, pt.y), ha="center", va="center", fontsize=6.6, color="#1a1a1a",
-                path_effects=halo, zorder=4, linespacing=1.05,
-                fontweight="bold" if r["n"] >= 25 else "normal")
     xmin, ymin, xmax, ymax = lme.total_bounds
     pad = 150_000
     ax.set_xlim(xmin - pad, xmax + pad); ax.set_ylim(ymin - pad, ymax + pad)
+    anchors = gpd.GeoSeries(gpd.points_from_xy(*zip(*[v for v in LABEL_AT.values() if v])), crs="EPSG:4326").to_crs(CRS)
+    AT = dict(zip([k for k, v in LABEL_AT.items() if v], anchors))
+    px, py = (np.asarray(pts.x), np.asarray(pts.y)) if pts is not None else (np.array([]), np.array([]))
+    fig.canvas.draw()
+    rend = fig.canvas.get_renderer(); inv = ax.transData.inverted()
+    placed = []  # data-space boxes of labels already placed
+    order = lme.assign(_a=lme.geometry.area).sort_values("_a")  # small regions first: fewest options
+    for _, r in order.iterrows():
+        if r["lme"] in LABEL_AT and LABEL_AT[r["lme"]] is None: continue
+        pt0 = AT.get(r["lme"]) or r.geometry.representative_point()
+        name = r["label"].split(". ", 1)[-1].replace(" - ", " –\n").replace("Canadian High Arctic-North Greenland", "Canadian High Arctic–\nN. Greenland")
+        t = ax.annotate(f"{name}\n{r['n']}", (pt0.x, pt0.y), ha="center", va="center", fontsize=6.6, color="#1a1a1a",
+                        path_effects=halo, zorder=4, linespacing=1.05, fontweight="bold" if r["n"] >= 25 else "normal")
+        if len(px):
+            bb = t.get_window_extent(rend); (x0, y0), (x1, y1) = inv.transform([[bb.x0, bb.y0], [bb.x1, bb.y1]])
+            hw, hh = (x1 - x0) / 2 * 1.1, (y1 - y0) / 2 * 1.15
+            best = None
+            step = 30_000
+            region = r.geometry.buffer(40_000)  # label box must sit (almost) entirely inside its own LME
+            def fits(cx, cy):
+                return all(region.contains(Point(cx + a * hw * 0.9, cy + b * hh * 0.9)) for a in (-1, 0, 1) for b in (-1, 0, 1))
+            for dx in np.arange(-450_000, 450_001, step):
+                for dy in np.arange(-450_000, 450_001, step):
+                    cx, cy = pt0.x + dx, pt0.y + dy
+                    if not fits(cx, cy): continue
+                    hits = np.count_nonzero((abs(px - cx) < hw) & (abs(py - cy) < hh))
+                    clash = sum(1 for (a, b, c, d) in placed if abs(a - cx) < hw + c and abs(b - cy) < hh + d)
+                    score = hits * 10 + clash * 1000 + np.hypot(dx, dy) / 50_000
+                    if best is None or score < best[0]: best = (score, cx, cy)
+            if best: t.xy = t.xyann = (best[1], best[2])
+            placed.append((t.xy[0], t.xy[1], hw, hh))
     ax.set_axis_off()
     handles = [Patch(facecolor=ZERO, edgecolor="#cccccc", label="0")] + \
           [Patch(facecolor=c, label=f"{lo}–{hi}" if hi < 10**6 else f"{lo}+") for lo, hi, c in BINS]
