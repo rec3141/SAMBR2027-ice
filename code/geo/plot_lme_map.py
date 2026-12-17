@@ -25,7 +25,22 @@ def col(v):
     return next(c for lo, hi, c in BINS if lo <= v <= hi)
 
 
-def draw(papers, title, out):
+def site_points(keys):
+    """One point per non-domain site of the given papers (box/transect sites at their centre)."""
+    xs, ys = [], []
+    for st in SITES:
+        if st["citekey"] not in keys or st["scale"] in ("domain", "summary_box"): continue
+        try:
+            if st["lat"] and st["lon"]: la, lo = float(st["lat"]), float(st["lon"])
+            else:
+                la = (float(st["lat_min"]) + float(st["lat_max"])) / 2; lo = (float(st["lon_min"]) + float(st["lon_max"])) / 2
+        except (TypeError, ValueError): continue
+        if la < 45: continue
+        ys.append(la); xs.append(lo)
+    return gpd.GeoSeries(gpd.points_from_xy(xs, ys), crs="EPSG:4326").to_crs(CRS)
+
+
+def draw(papers, title, out, dots=False):
     n = collections.Counter(l.strip() for p in papers for l in (p["lme_polygon"] or "").split(";") if l.strip())
     keys = {p["citekey"] for p in papers}
     n_located = sum(1 for p in papers if p["lme_polygon"])
@@ -36,15 +51,18 @@ def draw(papers, title, out):
     # LME polygons are stored split at the antimeridian; merge the pieces so no seam line is drawn
     lme["geometry"] = lme.geometry.make_valid().buffer(2000).buffer(-2000)
     lme["color"] = lme["n"].map(col)
-    _plot(lme, n, n_located, domain_only, len(papers), title, out)
+    pts = site_points(keys) if dots else None
+    _plot(lme, n, n_located, domain_only, len(papers), title, out, pts)
 
 
-def _plot(lme, n, n_located, domain_only, n_papers, title, out):
+def _plot(lme, n, n_located, domain_only, n_papers, title, out, pts=None):
     land = LAND
     fig, ax = plt.subplots(figsize=(9, 9.6), dpi=200)
     fig.patch.set_facecolor("white")
     lme.plot(ax=ax, color=lme["color"], edgecolor="white", linewidth=1.2, zorder=1)
     land.plot(ax=ax, color="#d9d4cc", edgecolor="#b8b2a8", linewidth=0.3, zorder=2)
+    if pts is not None:
+        ax.scatter(pts.x, pts.y, s=2.2, color="#1a1a1a", alpha=0.28, linewidths=0, zorder=3)
     halo = [pe.withStroke(linewidth=2.6, foreground="white")]
     anchors = gpd.GeoSeries(gpd.points_from_xy(*zip(*[v for v in LABEL_AT.values() if v])), crs="EPSG:4326").to_crs(CRS)
     AT = dict(zip([k for k, v in LABEL_AT.items() if v], anchors))
@@ -66,7 +84,8 @@ def _plot(lme, n, n_located, domain_only, n_papers, title, out):
     fig.text(0.02, 0.025,
          f"Number of cited papers with at least one sampling site in each LME (CAFF ABDS LMEs); a paper sampling several LMEs counts in each.\n"
          f"{n_located} of {n_papers} references have sites assigned to an LME; {len(domain_only)} more have only pan-Arctic or global domains "
-         f"(models, remote sensing, compilations) and are not counted.\nSource: cryomics.org/SAMBR2027-ice",
+         f"(models, remote sensing, compilations) and are not counted."
+         + (f"\nDots: {len(pts)} sampling sites of these papers (boxes and transects plotted at their centre)." if pts is not None else "") + "\nSource: cryomics.org/SAMBR2027-ice",
          fontsize=7, color="#555555", va="bottom")
     fig.savefig(out, bbox_inches="tight", facecolor="white")
     plt.close(fig)
@@ -77,8 +96,9 @@ def year(p):
     try: return int(str(p["year"])[:4])
     except ValueError: return None
 
-draw(ALL_PAPERS, "SAMBR sea-ice biota report: all cited studies per Large Marine Ecosystem",
-     ROOT / "web/data/seaice_papers_per_LME_all.png")
 recent = [p for p in ALL_PAPERS if (year(p) or 0) >= 2017]
-draw(recent, f"SAMBR sea-ice biota report: cited studies published 2017-{max(year(p) or 0 for p in ALL_PAPERS)} per LME",
-     ROOT / "web/data/seaice_papers_per_LME_2017on.png")
+for dots, suf in ((False, ""), (True, "_sites")):
+    draw(ALL_PAPERS, "SAMBR sea-ice biota report: all cited studies per Large Marine Ecosystem",
+         ROOT / f"web/data/seaice_papers_per_LME_all{suf}.png", dots)
+    draw(recent, f"SAMBR sea-ice biota report: cited studies published 2017-{max(year(p) or 0 for p in ALL_PAPERS)} per LME",
+         ROOT / f"web/data/seaice_papers_per_LME_2017on{suf}.png", dots)
